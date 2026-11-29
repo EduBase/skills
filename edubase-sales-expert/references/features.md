@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: ec280ead53e5
-  catalog_updated: 2026-11-18
-  snapshot_date: 2026-11-18
+  catalog_revision: a6ccc2497a62
+  catalog_updated: 2026-11-29
+  snapshot_date: 2026-11-29
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-11-18
+> Catalog last updated: 2026-11-29
 
 ## About EduBase
 
@@ -416,6 +416,7 @@ Details:
 - Training hours credited to each member this year
 - Read-only drill-down into a member's competencies
 - CSV export of the team or of one member
+- One-click reminder to a member or to everyone who needs attention
 
 - Plans: Business
 - Keywords: line manager supervisor team leader direct reports
@@ -428,9 +429,10 @@ Details:
 - One message per person listing everything outstanding, not one per competency
 - Escalates to the nearest leaders up the department tree when a unit has none
 - Delivered on every channel the recipient has enabled, and each notification can be switched off
+- Competency managers and department leaders can also send a reminder by hand, to one member or everyone who needs attention; members reminded in the last 24 hours are skipped
 
 - Plans: Business
-- Keywords: reminder escalation overdue chase nudge manager notification
+- Keywords: reminder escalation overdue chase nudge manager notification manual remind
 
 #### My Competencies Page (`COMP.PROGRESS.MY-COMPETENCIES`)
 
@@ -484,6 +486,7 @@ Details:
 - Files (question images, attachments, audio, certificate signatures and logos, cover images) can be sent as a URL, as base64 data, or uploaded once to the API file bin and referenced by ID
 - A file-bin upload can only be used by the account that uploaded it
 - Secrets of API, MCP and LTI integrations can expire after a chosen lifetime; an expired secret stops the integration until it is rotated
+- Managers are reminded 30, 7 and 1 days before a secret expires, and when it has expired
 
 - Plans: Pro, Business
 - Keywords: file upload filebin image attachment secret expiry rotation credential lifetime
@@ -525,10 +528,12 @@ Let your identity provider add, update and remove organization members over SCIM
 Details:
 - Directory groups can enrol members in classes or set their permissions, set up together with the EduBase team
 - Existing accounts are matched by email; leavers' training records are archived
-- Authenticated with an EduBase API application
+- A dedicated SCIM integration, assigned in the organization's settings, with a setup panel giving the tenant URL and credentials
+- OAuth 2.0 client credentials with short-lived tokens, as Microsoft Entra ID expects; a static token remains available
+- Provisioning can be paused temporarily and catches up afterwards
 
 - Plans: Business
-- Keywords: scim identity provider directory provisioning deprovisioning joiner mover leaver
+- Keywords: scim identity provider directory provisioning deprovisioning joiner mover leaver entra okta oauth client credentials
 
 #### Learning Journeys over the API (`INTEG.API.JOURNEYS`)
 
@@ -734,7 +739,7 @@ Details:
 
 #### Journey Editor (`LEARN.JOURNEYS.EDITOR`)
 
-A drag-and-drop graph canvas with exam, class, practice and content bundle steps plus condition, random split, wait, educator approval, notify, flag, counter, mark and finish nodes, and waypoints to keep large graphs tidy. It has drafts, continuous validation, versioned publishing and JSON import/export.
+A drag-and-drop graph canvas with exam, class, practice and content bundle steps plus condition, random split, wait, educator approval, notify, flag, counter, mark, merge and finish nodes, and waypoints to keep large graphs tidy. It has drafts, continuous validation, versioned publishing and JSON import/export.
 
 Details:
 - Content bundles: up to 10 exams, classes and quiz sets completed in any order, all of them or any N
@@ -743,6 +748,7 @@ Details:
 - Approval steps hold a participant until an educator approves or declines; a decline can lead to remediation or stop the journey
 - Educators can be notified when someone is waiting, and participants about the decision
 - Validation warns about exams in a loop without a retake and other routes where participants could get stuck
+- Merge nodes join branches back onto one shared path, optionally as a checkpoint shown in each participant's history
 
 - Plans: Pro, Business
 - Keywords: approval sign-off gate manager supervisor elective bundle deadline timeout counter
@@ -1364,6 +1370,7 @@ Details:
 - Questions can be shown on the projector only, with just the answer buttons on the devices
 - The presenter screen can be opened by link without signing in; only authorized staff can step it
 - Per-question summary of the session on the exam's statistics page
+- Participants join while the lobby is waiting; once the session starts, no newcomers
 
 - Plans: Pro, Business
 - Keywords: live quiz projector presenter classroom audience event game show synchronized realtime leaderboard
@@ -1976,7 +1983,7 @@ Sign-in options from social login to enterprise directories.
 
 #### Single Sign-On (SSO) (`USER.AUTH.SSO`)
 
-SAML/OAuth enterprise single sign-on.
+SAML/OAuth enterprise single sign-on, working with the default claims of Microsoft Entra ID.
 
 - Plans: Business
 
@@ -2116,7 +2123,7 @@ Change your password.
 
 #### Notification Preferences (`USER.PERSONAL.NOTIFICATIONS`)
 
-Choose channels and events, including a separate notification email address and Pushover.
+Choose channels and events, including a separate notification email address and Pushover. Related notifications are grouped under one setting, and a single action restores the defaults.
 
 - Plans: Free, Pro, Business
 
