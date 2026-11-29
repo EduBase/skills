@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: a6ccc2497a62
+  catalog_revision: fcc9316edc19
   catalog_updated: 2026-11-29
   snapshot_date: 2026-11-29
 -->
@@ -795,6 +795,18 @@ Share a journey on a class wall and gate the class on journey start or on specif
 
 - Plans: Pro, Business
 
+#### Championships Along a Journey (`LEARN.JOURNEYS.CHAMPIONSHIP`)
+
+A championship can start a journey, and its live leaderboard can rank everyone by the combined results of the journey steps chosen to count, not just the championship itself.
+
+Details:
+- Mark exams, practice quiz sets and content bundles in the editor to count towards the leaderboard
+- Each content counts once with the participant's best result, so retakes and loops never add up
+- Works with the leaderboard's usual display and sorting options
+
+- Plans: Pro, Business
+- Keywords: competition contest tournament multi-round leaderboard ranking highscore
+
 ### Attendance Tracking (`LEARN.ATTENDANCE`)
 
 Record on-site, remote or hybrid attendance manually or by importing Microsoft Teams and Zoom reports. Exams can require a registered attendance before they start.
@@ -1356,7 +1368,7 @@ Certification status in exports, scheduled ZIP archives of all valid certificate
 
 #### Exam Types (`QUIZ.EXAM.TYPES`)
 
-Standard exams, projectable championships with a live ranking, pausable homework, and surveys.
+Standard exams, projectable championships with a live ranking (which can also start a learning journey), pausable homework, and surveys.
 
 - Plans: Free, Pro, Business
 
@@ -2233,6 +2245,7 @@ Choose channels and events, including a separate notification email address and 
 | `LEARN.HOSTING.SCORM` | Capability | SCORM Support |
 | `LEARN.HOSTING.VIDEO` | Capability | Video Hosting |
 | `LEARN.JOURNEYS` | Feature | Learning Journeys |
+| `LEARN.JOURNEYS.CHAMPIONSHIP` | Capability | Championships Along a Journey |
 | `LEARN.JOURNEYS.CLASSES` | Capability | Journeys in Classes |
 | `LEARN.JOURNEYS.EDITOR` | Capability | Journey Editor |
 | `LEARN.JOURNEYS.LEARNER` | Capability | Journey Participant Experience |
