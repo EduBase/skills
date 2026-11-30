@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 2c15064e100c
+  catalog_revision: 0998b0c429e5
   catalog_updated: 2026-11-30
   snapshot_date: 2026-11-30
 -->
@@ -807,6 +807,7 @@ Details:
 - Mark exams, practice quiz sets and content bundles in the editor to count towards the leaderboard
 - Each content counts once with the participant's best result, so retakes and loops never add up
 - Works with the leaderboard's usual display and sorting options
+- The managers' result list shows the same combined totals, and the results export links every counted test
 
 - Plans: Pro, Business
 - Keywords: competition contest tournament multi-round leaderboard ranking highscore
@@ -1473,6 +1474,10 @@ Require Safe Exam Browser for an exam. EduBase serves the configuration, verifie
 #### AI Usage Declaration (`QUIZ.EXAM.AI-DECLARATION`)
 
 An optional, voluntary post-exam question: 'Did you use AI?'. It separates declared AI use from suspected use and records policy compliance.
+
+Details:
+- The participant list can be filtered by the answer: yes, no or not answered
+- Available as its own export column
 
 - Plans: Free, Pro, Business
 
