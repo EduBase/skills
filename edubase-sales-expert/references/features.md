@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: fcc9316edc19
-  catalog_updated: 2026-11-29
-  snapshot_date: 2026-11-29
+  catalog_revision: 2c15064e100c
+  catalog_updated: 2026-11-30
+  snapshot_date: 2026-11-30
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-11-29
+> Catalog last updated: 2026-11-30
 
 ## About EduBase
 
@@ -251,7 +251,8 @@ Details:
 Define your own skill level scale (e.g. Basic to Expert), tie requirements to levels, and expect different levels from different departments, job roles or members. A competency is complete once the member reaches the level expected of them.
 
 Details:
-- Up to nine levels per organization
+- Two to nine levels per organization
+- An expired requirement lowers the level reached until it is renewed
 - Reached and expected level shown to members, managers, in exports and on the training record
 - Requirements above the expected level are optional for that member
 
@@ -749,6 +750,7 @@ Details:
 - Educators can be notified when someone is waiting, and participants about the decision
 - Validation warns about exams in a loop without a retake and other routes where participants could get stuck
 - Merge nodes join branches back onto one shared path, optionally as a checkpoint shown in each participant's history
+- Condition and split branches, and single rules, can be copied in one click
 
 - Plans: Pro, Business
 - Keywords: approval sign-off gate manager supervisor elective bundle deadline timeout counter
@@ -774,6 +776,7 @@ Details:
 - Each node's participant list links to its exam, class or quiz set and their results
 - Shows how many left each step after its deadline, and each participant's bundle progress and counters
 - One-off or automatic refresh, and touch zoom on tablets and phones
+- Participants halted because a step's exam was deactivated or closed continue on their own once it can be started again
 
 - Plans: Pro, Business
 
@@ -786,6 +789,7 @@ Details:
 - Journey cards carry the cover image of the starting exam or its quiz set
 - Returning to an exam step opens a fresh start page instead of the old result sheet
 - Generated exam accounts carry over between the journey's exams without asking for the same details again
+- Questionless exams are not counted as steps, and a single-step journey shows no progress bar
 
 - Plans: Pro, Business
 
@@ -1574,6 +1578,9 @@ Hide question values during the exam.
 
 Collect employee numbers, sites or any other data before the test, with 14 field types, validation patterns, uniqueness, date ranges and automatic result filters. Fields can get their own value or range filter on the participant list.
 
+Details:
+- List, number-list and yes/no fields can have a preselected default answer
+
 - Plans: Free, Pro, Business
 
 #### Exam Language Settings (`QUIZ.EXAM.LANGUAGE`)
@@ -2089,6 +2096,7 @@ One-off or recurring reports (exam results CSV, certificates ZIP, competency pro
 
 Details:
 - Competency and compliance reports can also show the state at the end of a past day
+- The reports list shows retries and failed generations, with what happens next
 
 - Plans: Business
 
