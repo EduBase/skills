@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 34a1787c61dd
+  catalog_revision: 7b2037d9fc5e
   catalog_updated: 2026-12-02
   snapshot_date: 2026-12-02
 -->
@@ -1325,8 +1325,12 @@ Secure, scheduled exams built on quiz sets, with flexible access (QR, link or PI
 
 Serialized PDF/A certificates issued automatically on success, with a QR code that opens a public verification page, a barcode, digital signing, custom thresholds, fields, signatures and branding.
 
+Details:
+- Optionally emailed to the examinee after a successful result, as a download link valid for 7 days
+- Your own subject and message for that email, and copies to up to 10 further addresses such as HR or a manager
+
 - Plans: Pro, Business
-- Keywords: certificate pdf diploma verification qr
+- Keywords: certificate pdf diploma verification qr email cc
 
 #### Advanced Certificates (`QUIZ.EXAM.CERTIFICATES-ADVANCED`)
 
