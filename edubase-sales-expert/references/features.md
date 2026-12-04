@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 7b2037d9fc5e
-  catalog_updated: 2026-12-02
-  snapshot_date: 2026-12-02
+  catalog_revision: 66f38a915297
+  catalog_updated: 2026-12-04
+  snapshot_date: 2026-12-04
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-02
+> Catalog last updated: 2026-12-04
 
 ## About EduBase
 
@@ -151,7 +151,7 @@ A complete version history for every document. You can upload newer versions or 
 
 #### Version Identifiers (`COMP.LIBRARY.VERSION-IDS`)
 
-Every version carries a permanent, human-readable serial (e.g. SOP-safety-2) and an optional external identifier for your QMS, DMS or a regulator's numbering. Both are searchable.
+Every version carries a permanent, human-readable serial (e.g. SOP-safety-2), unique within your organization, and an optional external identifier for your QMS, DMS or a regulator's numbering. Both are searchable.
 
 - Plans: Business
 - Keywords: document number serial qms dms iso register
@@ -460,7 +460,7 @@ A training record PDF per member, with every competency, requirement, result, si
 Every attestation, completion, validity change and document approval is entered in one organization-wide signature ledger, with its meaning and how the signer was authenticated, in a hash chain that reveals any later change.
 
 Details:
-- Optional strict mode: the password or a two-factor code at every signature, with a temporary lockout after repeated failures
+- Optional strict mode: the password, a two-factor code or a passkey at every signature, with a temporary lockout after repeated failures
 - Designed to support FDA 21 CFR Part 11 and EU GMP Annex 11 electronic signature requirements
 - The chain is verified daily, and administrators are notified if it breaks
 
@@ -2029,9 +2029,16 @@ Sign in with Google, Microsoft, Facebook and others.
 
 #### Two-Factor Authentication (2FA) (`USER.AUTH.2FA`)
 
-An extra security layer for sign-in and critical operations.
+An extra security layer for sign-in and critical operations, with an Authenticator app or passkeys.
+
+Details:
+- Passkeys confirm the sign-in with a fingerprint, face recognition, the device PIN or a hardware security key, with no code to type
+- Up to 10 named passkeys per account, next to or instead of an Authenticator app
+- Sensitive actions, such as changing the password or deleting a class or organization, ask for the second factor again
+- Can be made mandatory for an account, with setup before the first sign-in
 
 - Plans: Free, Pro, Business
+- Keywords: mfa passkey webauthn fido2 security key authenticator totp biometric
 
 #### Exam-Only Accounts (`USER.AUTH.EXAM-ONLY`)
 
