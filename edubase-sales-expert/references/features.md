@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 66f38a915297
-  catalog_updated: 2026-12-04
-  snapshot_date: 2026-12-04
+  catalog_revision: 3a2e6e882255
+  catalog_updated: 2026-12-05
+  snapshot_date: 2026-12-05
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-04
+> Catalog last updated: 2026-12-05
 
 ## About EduBase
 
