@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: e8f74bacd255
-  catalog_updated: 2026-12-05
-  snapshot_date: 2026-12-05
+  catalog_revision: 55c1d930696f
+  catalog_updated: 2026-12-09
+  snapshot_date: 2026-12-09
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-05
+> Catalog last updated: 2026-12-09
 
 ## About EduBase
 
@@ -790,6 +790,7 @@ Details:
 - Returning to an exam step opens a fresh start page instead of the old result sheet
 - Generated exam accounts carry over between the journey's exams without asking for the same details again
 - Questionless exams are not counted as steps, and a single-step journey shows no progress bar
+- Result pages link the results of the other completed steps of the journey
 
 - Plans: Pro, Business
 
@@ -1400,6 +1401,10 @@ Details:
 
 Record attendance or acknowledgement as a completed 'exam' with scheduling, certificates and competency linkage, and nothing to assess.
 
+Details:
+- Available on exams, homeworks and championships
+- A questionless exam or championship can simply open a learning journey, with its result page showing the progress of the journey
+
 - Plans: Free, Pro, Business
 
 #### Exam Scheduling (`QUIZ.EXAM.SCHEDULING`)
@@ -1589,6 +1594,7 @@ Collect employee numbers, sites or any other data before the test, with 14 field
 
 Details:
 - List, number-list and yes/no fields can have a preselected default answer
+- The participant's name can be taken from a custom text field instead of a separate name field
 
 - Plans: Free, Pro, Business
 
@@ -2113,6 +2119,7 @@ One-off or recurring reports (exam results CSV, certificates ZIP, competency pro
 Details:
 - Competency and compliance reports can also show the state at the end of a past day
 - The reports list shows retries and failed generations, with what happens next
+- Exam result reports show the exam round and the attempt number of each result
 
 - Plans: Business
 
