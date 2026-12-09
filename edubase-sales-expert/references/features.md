@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 55c1d930696f
+  catalog_revision: ed8e00a4f180
   catalog_updated: 2026-12-09
   snapshot_date: 2026-12-09
 -->
@@ -777,6 +777,7 @@ Details:
 - Shows how many left each step after its deadline, and each participant's bundle progress and counters
 - One-off or automatic refresh, and touch zoom on tablets and phones
 - Participants halted because a step's exam was deactivated or closed continue on their own once it can be started again
+- Each exam's manager lists its related exams: the steps of the journey it starts, or the starting exams of the journeys it belongs to
 
 - Plans: Pro, Business
 
@@ -808,7 +809,7 @@ Details:
 - Mark exams, practice quiz sets and content bundles in the editor to count towards the leaderboard
 - Each content counts once with the participant's best result, so retakes and loops never add up
 - Works with the leaderboard's usual display and sorting options
-- The managers' result list shows the same combined totals, and the results export links every counted test
+- The managers' result list and the results export show the same combined totals, and the export links every counted test with its result, highlighting the results educators marked
 
 - Plans: Pro, Business
 - Keywords: competition contest tournament multi-round leaderboard ranking highscore
@@ -1595,6 +1596,7 @@ Collect employee numbers, sites or any other data before the test, with 14 field
 Details:
 - List, number-list and yes/no fields can have a preselected default answer
 - The participant's name can be taken from a custom text field instead of a separate name field
+- Email addresses and phone numbers can likewise be taken from an email or phone custom field, and are checked before they are saved
 
 - Plans: Free, Pro, Business
 
@@ -1705,6 +1707,9 @@ In-depth statistical analysis and performance trends.
 #### Detailed Reports (`QUIZ.RESULTS.REPORTS`)
 
 Every attempt is retained. Participant exports include certification, integrity and SCORM columns, and there are row-per-answer raw exports, distributions and API download links for every report. Reports can be filtered by collected participant data.
+
+Details:
+- An optional export column shows the extra points educators gave, which the raw exports include as well
 
 - Plans: Free, Pro, Business
 
