@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: ed8e00a4f180
+  catalog_revision: c83687153007
   catalog_updated: 2026-12-09
   snapshot_date: 2026-12-09
 -->
