@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: c83687153007
-  catalog_updated: 2026-12-09
-  snapshot_date: 2026-12-09
+  catalog_revision: 9a23b022d956
+  catalog_updated: 2026-12-16
+  snapshot_date: 2026-12-16
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-09
+> Catalog last updated: 2026-12-16
 
 ## About EduBase
 
@@ -531,10 +531,11 @@ Details:
 - Existing accounts are matched by email; leavers' training records are archived
 - A dedicated SCIM integration, assigned in the organization's settings, with a setup panel giving the tenant URL and credentials
 - OAuth 2.0 client credentials with short-lived tokens, as Microsoft Entra ID expects; a static token remains available
+- With Microsoft Entra ID, workload identity federation: Entra signs in with a token of a trusted application instead of a client secret
 - Provisioning can be paused temporarily and catches up afterwards
 
 - Plans: Business
-- Keywords: scim identity provider directory provisioning deprovisioning joiner mover leaver entra okta oauth client credentials
+- Keywords: scim identity provider directory provisioning deprovisioning joiner mover leaver entra okta oauth client credentials workload identity federation secretless
 
 #### Learning Journeys over the API (`INTEG.API.JOURNEYS`)
 
