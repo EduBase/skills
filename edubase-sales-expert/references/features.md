@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 9a23b022d956
-  catalog_updated: 2026-12-16
-  snapshot_date: 2026-12-16
+  catalog_revision: b942f2d061f0
+  catalog_updated: 2026-12-17
+  snapshot_date: 2026-12-18
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-16
+> Catalog last updated: 2026-12-17
 
 ## About EduBase
 
@@ -773,7 +773,7 @@ Details:
 A live overview shows how many people are on each node and branch, plus outcomes. Educators can move, stop, resume, restart, approve or decline participants, and stuck participants are detected automatically.
 
 Details:
-- Results exports include each participant's journey state and the data collected by every exam along the route, one column per field
+- Results exports include each participant's journey state and, when the journey shares its user data, the data collected by every exam along the route, one column per field
 - Each node's participant list links to its exam, class or quiz set and their results
 - Shows how many left each step after its deadline, and each participant's bundle progress and counters
 - One-off or automatic refresh, and touch zoom on tablets and phones
@@ -814,6 +814,19 @@ Details:
 
 - Plans: Pro, Business
 - Keywords: competition contest tournament multi-round leaderboard ranking highscore
+
+#### Shared User Data Along a Journey (`LEARN.JOURNEYS.SHARED-FIELDS`)
+
+One journey setting lets every exam of the journey show the user data participants gave anywhere along it, as if it had asked for it itself: a site asked at the entry exam can filter the final exam's participant list, and a licence number asked at the end appears in the entry exam's reports.
+
+Details:
+- Shows on each exam's participant list and its filters, in report filters and reports, in results exports, on result pages and over the API
+- Fields with the same name are merged, keeping the most recent answer
+- Read only: each value stays with the exam that asked for it
+- Export columns with values from other exams name their source exams
+
+- Plans: Pro, Business
+- Keywords: custom fields collected data aggregate combine merge registration details
 
 ### Attendance Tracking (`LEARN.ATTENDANCE`)
 
@@ -2288,6 +2301,7 @@ Choose channels and events, including a separate notification email address and 
 | `LEARN.JOURNEYS.LEARNER` | Capability | Journey Participant Experience |
 | `LEARN.JOURNEYS.MONITORING` | Capability | Journey Monitoring & Interventions |
 | `LEARN.JOURNEYS.RULES` | Capability | Journey Decision Rules |
+| `LEARN.JOURNEYS.SHARED-FIELDS` | Capability | Shared User Data Along a Journey |
 | `LEARN.LIVE-SESSIONS` | Feature | Live Online Sessions |
 | `LEARN.PATHS` | Feature | Progressive Classes & Learning Paths |
 | `LEARN.VIDEO` | Feature | Video Management |
