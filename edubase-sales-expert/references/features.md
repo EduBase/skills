@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: b942f2d061f0
-  catalog_updated: 2026-12-17
-  snapshot_date: 2026-12-18
+  catalog_revision: 416feed0efe2
+  catalog_updated: 2026-12-19
+  snapshot_date: 2026-12-19
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-17
+> Catalog last updated: 2026-12-19
 
 ## About EduBase
 
@@ -259,6 +259,20 @@ Details:
 - Plans: Business
 - Keywords: skill level proficiency skills matrix grade tier
 
+#### Regulation & Standard Mapping (`COMP.COMPETENCIES.REGULATIONS`)
+
+Map each competency to the regulations and standards it supports, down to the article or control, and download a compliance evidence PDF per regulation: the trainings behind it, their requirements, compliance rates and the status of every member concerned.
+
+Details:
+- Built-in list including NIS2, DORA, GDPR, the EU AI Act, ISO/IEC 27001, ISO 9001, ISO 45001, SOC 2, PCI DSS, TISAX, HIPAA, GxP and HACCP, plus your own regulations and internal policies
+- A short note per reference explains the link, and appears on the evidence
+- Evidence for a whole regulation or a single article or control, listing every member, only those needing attention, or just the summary
+- Shows today's state or the state at the end of any past day
+- Filter the competency list by regulation; regulations also appear in exports, scheduled reports and the REST API
+
+- Plans: Business
+- Keywords: nis2 dora gdpr ai act iso 27001 iso 9001 iso 45001 soc 2 regulation standard control article audit evidence compliance mapping framework
+
 #### Competency Catalog Export (`COMP.COMPETENCIES.EXPORT`)
 
 Export competencies with assigned members, status, completion, validity, deadline, training hours and skill levels as CSV for audits or HR systems.
@@ -288,9 +302,15 @@ Require a whole progressive class (learning path). Members are enrolled automati
 
 #### Journey Requirements (`COMP.REQUIREMENTS.JOURNEY`)
 
-Require an adaptive learning journey, optionally only with certain accepted outcomes (e.g. 'certified'). Remediation loops are handled by the journey.
+Require an adaptive learning journey, optionally only with certain accepted outcomes (e.g. 'certified'). Remediation loops are handled by the journey, and a journey completion can expire and renew itself.
+
+Details:
+- Optional validity in days, months or years after the journey was finished
+- Automatic renewal restarts the journey up to a year before the completion expires, and notifies the member
+- The previous completion stays valid during the renewal, so nobody falls out of compliance while repeating it
 
 - Plans: Pro, Business
+- Keywords: annual refresher recertification renewal expiry
 
 #### Document Requirements (`COMP.REQUIREMENTS.DOCUMENT`)
 
@@ -627,7 +647,7 @@ Real-time HTTP callbacks when exams, quizzes or learning journeys are completed,
 
 #### Event Webhooks (`INTEG.WEBHOOKS.EVENTS`)
 
-Notifications for exam completion, practice quiz completion, journey completion and user actions, with pass/fail state and performance data.
+Notifications for exam completion, practice quiz completion, journey completion and user actions, with pass/fail state and performance data. Learning journeys can also call your systems mid-route through an external action step, with an action name and data of your choice.
 
 - Plans: Pro, Business
 
@@ -741,7 +761,7 @@ Details:
 
 #### Journey Editor (`LEARN.JOURNEYS.EDITOR`)
 
-A drag-and-drop graph canvas with exam, class, practice and content bundle steps plus condition, random split, wait, educator approval, notify, flag, counter, mark, merge and finish nodes, and waypoints to keep large graphs tidy. It has drafts, continuous validation, versioned publishing and JSON import/export.
+A drag-and-drop graph canvas with exam, class, practice and content bundle steps plus condition, random split, wait, educator approval, notify, external action, flag, counter, mark, merge and finish nodes, with waypoints, teleports and background areas to keep large graphs tidy. It has drafts, a replay of past participants on the draft, continuous validation, versioned publishing and JSON import/export.
 
 Details:
 - Content bundles: up to 10 exams, classes and quiz sets completed in any order, all of them or any N
@@ -752,9 +772,12 @@ Details:
 - Validation warns about exams in a loop without a retake and other routes where participants could get stuck
 - Merge nodes join branches back onto one shared path, optionally as a checkpoint shown in each participant's history
 - Condition and split branches, and single rules, can be copied in one click
+- External action steps call your organization's webhook with an action name and data, and the journey moves on without waiting
+- Replay the people already on the journey through an unpublished draft to see where they would be and how it would end for them, before publishing
+- Teleports link distant parts of a large graph without long connections, and titled, colored background areas group related steps
 
 - Plans: Pro, Business
-- Keywords: approval sign-off gate manager supervisor elective bundle deadline timeout counter
+- Keywords: approval sign-off gate manager supervisor elective bundle deadline timeout counter webhook integration teleport replay simulation what-if
 
 #### Journey Decision Rules (`LEARN.JOURNEYS.RULES`)
 
@@ -779,6 +802,8 @@ Details:
 - One-off or automatic refresh, and touch zoom on tablets and phones
 - Participants halted because a step's exam was deactivated or closed continue on their own once it can be started again
 - Each exam's manager lists its related exams: the steps of the journey it starts, or the starting exams of the journeys it belongs to
+- A traffic view draws busier connections stronger and highlights crowded steps
+- A journey results report collects the results of every exam along the journey for its participants, as one CSV table or an Excel workbook with a sheet per exam, also over the API
 
 - Plans: Pro, Business
 
@@ -827,6 +852,20 @@ Details:
 
 - Plans: Pro, Business
 - Keywords: custom fields collected data aggregate combine merge registration details
+
+#### Journey Spot Checks (`LEARN.JOURNEYS.SPOT-CHECKS`)
+
+A finish can send a random selection of the people who reached it on for an unannounced check, every chosen number of days, weeks or months, so a certification is verified again rather than assumed to last.
+
+Details:
+- Pick a percentage or a fixed number of people per period, with an optional rest period after their finish
+- Each person picked is sent on at a random time within the period
+- The pick is purely random: nothing about the person changes their chance
+- A check that confirms the outcome keeps the original finish and its date, so competency validity is not affected; a failed check is a result of its own
+- Participants are notified, and their journey history shows the random pick
+
+- Plans: Pro, Business
+- Keywords: spot check random sampling audit re-check retention drill unannounced verification
 
 ### Attendance Tracking (`LEARN.ATTENDANCE`)
 
@@ -2207,6 +2246,7 @@ Choose channels and events, including a separate notification email address and 
 | `COMP.COMPETENCIES.DEFINITION` | Capability | Competency Definition |
 | `COMP.COMPETENCIES.EXPORT` | Capability | Competency Catalog Export |
 | `COMP.COMPETENCIES.LEVELS` | Capability | Competency Skill Levels |
+| `COMP.COMPETENCIES.REGULATIONS` | Capability | Regulation & Standard Mapping |
 | `COMP.LIBRARY` | Feature | Document Library |
 | `COMP.LIBRARY.ATTESTATION` | Capability | Signed Read Attestation |
 | `COMP.LIBRARY.DOC-TYPES` | Capability | Document Types |
@@ -2302,6 +2342,7 @@ Choose channels and events, including a separate notification email address and 
 | `LEARN.JOURNEYS.MONITORING` | Capability | Journey Monitoring & Interventions |
 | `LEARN.JOURNEYS.RULES` | Capability | Journey Decision Rules |
 | `LEARN.JOURNEYS.SHARED-FIELDS` | Capability | Shared User Data Along a Journey |
+| `LEARN.JOURNEYS.SPOT-CHECKS` | Capability | Journey Spot Checks |
 | `LEARN.LIVE-SESSIONS` | Feature | Live Online Sessions |
 | `LEARN.PATHS` | Feature | Progressive Classes & Learning Paths |
 | `LEARN.VIDEO` | Feature | Video Management |
