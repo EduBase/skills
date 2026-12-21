@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 3545abf461c0
-  catalog_updated: 2026-12-19
-  snapshot_date: 2026-12-19
+  catalog_revision: 95021a17a68a
+  catalog_updated: 2026-12-21
+  snapshot_date: 2026-12-21
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-19
+> Catalog last updated: 2026-12-21
 
 ## About EduBase
 
@@ -2088,6 +2088,10 @@ Direct integration with corporate directories.
 #### Social Sign-In (`USER.AUTH.SOCIAL`)
 
 Sign in with Google, Microsoft, Facebook and others.
+
+Details:
+- New registrations through Google or Facebook can be paused one provider at a time, while members who already joined that way keep signing in
+- During a pause the registration page shows a notice, with an optional message in each language
 
 - Plans: Free, Pro, Business
 
