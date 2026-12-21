@@ -1,7 +1,7 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 95021a17a68a
+  catalog_revision: 8cfdc5cc578e
   catalog_updated: 2026-12-21
   snapshot_date: 2026-12-21
 -->
@@ -998,7 +998,7 @@ Points, missions and leaderboards that keep learners coming back.
 Your own missions and point rules in place of, or on top of, the standard set.
 
 Details:
-- Business only: missions and rules live in the database of the customer's own instance
+- Business only, on the customer's own instance
 - Set up and maintained by the EduBase team; there is no self-service editor yet
 
 - Plans: Business
@@ -1093,29 +1093,7 @@ Containerized self-hosted deployment in your own data center.
 
 ### Admin Settings (`PLAT.ADMIN`)
 
-Instance-level behavior set up together with the EduBase team: registration and password rules, account editing and verification, SSO and LTI connections, and notification channels.
-
-#### Simple Settings (`PLAT.ADMIN.SIMPLE`)
-
-Platform-wide behaviors such as open registration, exam conflict checks, a dedicated exam login portal and reduced branding mode.
-
-- Plans: Managed (configured together with the EduBase team)
-
-#### Account Settings (`PLAT.ADMIN.ACCOUNTS`)
-
-Which profile details users may change, and email or phone verification requirements.
-
-- Plans: Managed (configured together with the EduBase team)
-
-#### Integration Settings (`PLAT.ADMIN.INTEGRATIONS`)
-
-Instance-level SSO and LTI registrations.
-
-- Plans: Managed (configured together with the EduBase team)
-
-#### Notification Settings (`PLAT.ADMIN.NOTIFICATIONS`)
-
-Available channels: website, email, SMS, browser push, Pushover and Messenger.
+Instance-wide defaults and policies of a dedicated instance, set up together with the EduBase team.
 
 - Plans: Managed (configured together with the EduBase team)
 
@@ -2063,10 +2041,6 @@ Details:
 
 Platform-wide administrative access.
 
-Details:
-- An instance-wide overview of running exams, with learning journeys and their stuck participants listed separately
-- Custom short link routes on instances with their own short link service, with hit counts
-
 - Plans: Business
 
 ### Authentication (`USER.AUTH`)
@@ -2088,10 +2062,6 @@ Direct integration with corporate directories.
 #### Social Sign-In (`USER.AUTH.SOCIAL`)
 
 Sign in with Google, Microsoft, Facebook and others.
-
-Details:
-- New registrations through Google or Facebook can be paused one provider at a time, while members who already joined that way keep signing in
-- During a pause the registration page shows a notice, with an optional message in each language
 
 - Plans: Free, Pro, Business
 
@@ -2361,10 +2331,6 @@ Choose channels and events, including a separate notification email address and 
 | `PLAT.ACCESS` | Feature | Platform Access |
 | `PLAT.ACCESS.WEB` | Capability | Web-Based Access |
 | `PLAT.ADMIN` | Feature | Admin Settings |
-| `PLAT.ADMIN.ACCOUNTS` | Capability | Account Settings |
-| `PLAT.ADMIN.INTEGRATIONS` | Capability | Integration Settings |
-| `PLAT.ADMIN.NOTIFICATIONS` | Capability | Notification Settings |
-| `PLAT.ADMIN.SIMPLE` | Capability | Simple Settings |
 | `PLAT.BRANDING` | Feature | Branding & Customization |
 | `PLAT.BRANDING.EXAM` | Capability | Exam Branding |
 | `PLAT.BRANDING.GLOBAL` | Capability | Global Branding |
