@@ -1,17 +1,17 @@
 ---
 name: edubase-quiz-and-exam-builder
 description: >
-  Builds, assembles, and manages EduBase Quiz sets and Exams end-to-end — from grouping questions
-  into Quiz sets, to creating time-boxed Exams, assigning users, and configuring branding.
-  Use whenever the user wants to: create a Quiz set or Exam, add/remove questions to/from a Quiz,
-  assign students or classes to an Exam, schedule an Exam with open/close times, copy settings
-  between Exams, set up Exam branding, choose exam types (exam/homework/survey/championship),
-  list or inspect existing Quizzes or Exams, or perform any assembly step ABOVE the individual
-  question level. Also trigger when the user says "set up a test", "schedule an exam",
-  "make a quiz from these questions", "assign students to the exam", "create a homework",
-  "launch a survey", or references Quiz sets or Exam objects.
-  Do NOT use for creating or editing individual questions (`edubase-question-creator`), for
-  analyzing results, or for learning paths routing users between exams (`edubase-exam-journeys`).
+  Builds and manages EduBase Quiz sets and Exams end-to-end — from grouping questions into Quiz
+  sets, to scheduling Exams, assigning users, opening them with a QR code, link or PIN, collecting
+  participant data, issuing certificates, and branding. Use whenever the user wants to: create a
+  Quiz set or Exam; add or remove questions of a Quiz set; assign students or classes; schedule an
+  Exam or change its dates; copy settings between Exams; choose an exam type
+  (exam/homework/survey/championship); let people take a test without an account; ask for details
+  before the start; set a pass mark; or inspect existing Quiz sets and Exams. Also trigger on "set up
+  a test", "make a quiz from these questions", "create a homework", "launch a survey", "QR code for
+  the exam", or "give a certificate to those who pass". Do NOT use for creating or editing
+  individual questions (`edubase-question-creator`), analyzing results, or learning paths between
+  exams (`edubase-exam-journeys`).
 ---
 
 # EduBase Quiz & Exam Builder
@@ -21,9 +21,9 @@ EduBase content hierarchy. For the question-level layer beneath you, delegate to
 `edubase-question-creator`.
 
 Before starting any build workflow, read `references/hierarchy-and-concepts.md` to internalize
-the three-layer model and the mental model behind it. It codifies the visual overview from
-https://help.edubase.net/#quick-overview-of-edubase-quiz and the critical constraints that
-follow from it.
+the three-layer model and the critical constraints that follow from it. For exams without accounts
+(QR code, link, PIN), participant data fields, or certificates, read
+`references/access-data-certificates.md`.
 
 ---
 
@@ -71,6 +71,9 @@ Determine what the user actually needs. The request space maps to a few distinct
 | "Show me what's in Quiz set ABC"                 | Inspect Quiz set             |
 | "Brand the exam with our logo"                   | Configure Exam branding      |
 | "Remove 3 questions from the quiz"               | Edit Quiz set membership     |
+| "They have no accounts, give me a QR code"       | Access without accounts      |
+| "Ask for their employee number first"            | Participant data fields      |
+| "Give a certificate to those who pass"           | Grading + certificates       |
 
 If ambiguous, ask one focused question to disambiguate. Avoid multi-question interrogations.
 
@@ -89,10 +92,12 @@ Every build operation has a dependency chain. Walk it **bottom-up**:
    - If they reference an existing Quiz set → verify via `edubase_get_quiz`.
 
 3. **Users must exist** before they can be assigned to an Exam.
-   - If the user mentions people by email/username → look them up via `edubase_get_user_search(query=...)`.
+   - If the user mentions people by name, email or username → look them up with
+     `edubase_get_users(search=...)`. `edubase_get_user_search(query=...)` finds an exact email or
+     username, but only works if the integration is allowed to search users.
    - If they mention a class → get members via `edubase_get_class_members`.
-   - If examinees have no EduBase accounts → generate exam accounts with
-     `edubase_post_exam_users_generate` (after the Exam exists).
+   - If examinees have no EduBase accounts → generate exam accounts (after the Exam exists), see
+     [Exams Without Accounts](#exams-without-accounts).
 
 4. **Skills must be defined in the Quiz set** before question-level skill scoring
    (the `SKILLS` field) has any effect.
@@ -113,7 +118,7 @@ Execute the operations in the correct order. See the MCP Tool Reference in
 edubase_post_quiz
   title       — descriptive name
   type        — "set" (practice), "final" (course exam), "exam" (assessment), or "private" (testing)
-  mode        — "TEST" (all questions at once) or "TURNS" (one-by-one)
+  mode        — "TEST" (all questions at once), "TURNS" (one-by-one), or "MINI" (one-by-one, big answer buttons)
   language    — ISO 639-1 code
   description — optional short blurb
   id          — optional external identifier for programmatic updates
@@ -121,7 +126,7 @@ edubase_post_quiz
 
 **Choosing `type`:**
 - `set` → the Quiz set appears in practice mode; students can replay freely.
-- `final` → the Quiz set is the final exam of a course.
+- `final` → the final test of a video course. Not for a standalone exam.
 - `exam` → the Quiz set is intended to back Exams; stricter by convention.
 - `private` → invisible to students; use for internal testing before going live.
 
@@ -130,6 +135,8 @@ edubase_post_quiz
   when you want students to manage their own time across questions.
 - `TURNS` → one question at a time, linear progression. Best for preventing students from
   skipping ahead, or when question order matters pedagogically.
+- `MINI` → one question at a time with large answer buttons, for classroom games and quick polls.
+  Single or multiple-choice questions only. Needs the feature on the account.
 
 After creation, the returned `quiz` identification string is the handle for all subsequent
 operations.
@@ -153,6 +160,9 @@ Quiz is configured to "pick 5 from group A and 3 from group B", groups are the m
 Use them when the user wants randomized subsets from a pool, or topical organization within
 a single Quiz set.
 
+The tools create the groups and fill them, but **how many questions a group draws is set in the
+interface**. A new group asks all of its questions until then, so tell the user to set the number.
+
 To remove questions without deleting them globally:
 ```
 edubase_delete_quiz_questions
@@ -172,7 +182,7 @@ scoring through their `SKILLS` field (see `edubase-question-creator` for the not
 ```
 edubase_get_quiz_skills
   quiz — Quiz identification string
-→ returns the defined skills: identifier, name, optional description
+→ returns the defined skills: identifier, title, optional description
 
 edubase_get_exam_skills
   exam — exam identification string
@@ -204,33 +214,44 @@ edubase_post_exam
 ```
 
 `title`, `quiz`, `start` and `end` are required. Change details later with `edubase_patch_exam`
-(title, dates, `deadline` = latest allowed start; `start` only until the first result arrives).
+(title, description, dates, `deadline`). `start` can only change until the first result arrives.
 All of these date-times are UTC as well.
+
+**`deadline` does not stop anyone.** It is the date shown to participants and used in notifications;
+they can still start until `end`. To really stop new tests, set an earlier `end`, or have the user set
+**Last test start** in the interface.
 
 **Exam types explained:**
 
 | Type           | Behavior                                                         |
 |----------------|------------------------------------------------------------------|
-| `exam`         | Standard timed assessment. Not pausable unless enabled in settings. |
-| `homework`     | Always pausable; can be resumed within the start/end window.     |
-| `survey`       | Never graded; results cannot be viewed later. For feedback.      |
-| `championship` | Competitive mode with leaderboard and championship features.     |
+| `exam`         | Standard assessment in one sitting. Pausable only if enabled in settings. |
+| `homework`     | Always pausable; can be resumed within the start/end window. No automatic login. |
+| `survey`       | Never graded; no results viewing, no certificates. For feedback. |
+| `championship` | Competitive mode with a live leaderboard.                        |
+
+`survey` and `championship` need the feature on the account.
 
 **Exam statuses** (reported by `edubase_get_exam`, determined by time and admin actions):
 - `INACTIVE` → before `start` time
 - `ACTIVE` → between `start` and `end`, accepting new attempts
 - `PAUSED` → new attempts disabled (`edubase_post_exam_status(status=false)`), running ones continue
-- `REVIEW` → in the results viewing period (`view_results_start` setting, UTC)
+- `REVIEW` → from `view_results_start` until `end`: results can be viewed, no new test can start
 - `EXPIRED` → after `end` time
 
-**Cloning settings:** Use `copy_settings` to replicate configuration (time limits, retake
-policies, display options) from a previous exam. Add `keep_certificate_settings: true` if you
-also want to copy certificate templates. For an existing exam, `edubase_put_exam_settings`
-replaces all settings from a source exam and `edubase_patch_exam_settings` copies only the unset ones.
+**Cloning settings:** Use `copy_settings` to replicate configuration (time limits, attempts, data
+fields, display options) from a previous exam, with its attached files, branding and learning
+materials. Add `keep_certificate_settings: true` to copy the certificates too. Users and automatic
+login are never copied. For an existing exam, `edubase_put_exam_settings` replaces all settings from a
+source exam and `edubase_patch_exam_settings` copies only the unset ones.
 
 **Individual exam settings:** `edubase_get_exam_settings` / `edubase_post_exam_settings` —
 e.g. `timelimit` (seconds), `pausable`, `view_results` (when results are visible), `grading`,
 `hide_points`, and results-export options.
+
+**Interface only:** number of attempts and retakes, automatic reminder, Safe Exam Browser, last test
+start, and extra time for a participant. Say so instead of looking for a tool. The first three can also
+come from `copy_settings`, if the source exam has them.
 
 #### Assigning Users to an Exam
 
@@ -244,8 +265,9 @@ To enroll an entire class, first retrieve its members, then assign them:
 1. `edubase_get_class_members(class=...)` → get list of user IDs (skip inactive memberships)
 2. `edubase_post_exam_users(exam=..., users=<comma-separated IDs>)`
 
-To create dedicated exam accounts instead (e.g. external candidates), use
-`edubase_post_exam_users_generate` with `names` or `count` and username/password patterns.
+**Assigning notifies people** if the exam is already running (except for homework). Finish the
+settings first, and confirm with the user before assigning real people to an active exam. Unknown
+identification strings are ignored, so compare with `edubase_get_exam_users` afterwards.
 
 To remove users:
 ```
@@ -254,12 +276,36 @@ edubase_delete_exam_users
   users — comma-separated user identification strings
 ```
 
+#### Exams Without Accounts
+
+Participants open one shared link, scan its QR code, or type an 8-digit PIN. Read
+`references/access-data-certificates.md`, then:
+
+1. `edubase_post_exam_fields` → ask for a name or an employee number, so results can be told apart
+2. `edubase_post_exam_users_generate` → more accounts than expected arrivals, each arrival takes one
+3. `edubase_post_exam_autologin` → returns the `url` and the `pin` to share
+
+Anyone with the link or the PIN can start while the exam is open. The QR code itself is in the
+interface (exam → **Advanced features** → **Automatic login**).
+
+#### Issuing Certificates
+
+Certificates go to participants who pass, so the exam needs a pass/fail grading first. Read
+`references/access-data-certificates.md`, then:
+
+1. `edubase_get_quiz_grading_presets(exam=...)` → a preset with `certificates: true`
+2. `edubase_post_exam_settings` → `grading`, plus `grading_threshold` if the preset is `configurable`
+3. `edubase_post_exam_certificates` → `enabled: true` and a `title`, then check `configured: true`
+
+Settle the serial number format and prefix before the exam starts; they are fixed once a certificate
+has been issued.
+
 #### Configuring Exam Branding
 
 ```
 edubase_post_exam_branding
   exam  — exam identification string
-  image — base64-encoded image or URL (PNG/JPEG/WebP)
+  image — URL, base64 data or filebin identifier (PNG/JPEG/WebP, at least 1200×400 px)
   color — "branding" | "red" | "blue" | "yellow" | "green" | "purple" | "gray"
   type  — optional: "foreground" (logo, default) or "background" (cover image)
 ```
@@ -292,7 +338,9 @@ After building, confirm the result back to the user with a summary:
   → 42 students assigned
 ```
 
-If any step failed, report the error clearly and suggest a fix.
+Read the values back (`edubase_get_exam`, `edubase_get_exam_settings`, `edubase_get_exam_users`)
+instead of repeating what was sent. If any step failed, report the error clearly and suggest a fix.
+List what the user still has to do in the interface.
 
 ---
 
@@ -314,11 +362,19 @@ These are frequent multi-step requests. Handle them as a single fluid operation.
 
 1. Get the old exam → `edubase_get_exam` to find its Quiz set
 2. Create new exam → `edubase_post_exam` with the new `start`/`end` and `copy_settings`
-   pointing to the old exam
+   pointing to the old exam. A results viewing date outside the new window is dropped: set it again
 3. Re-assign users (or assign a new class)
 
 (To re-run the *same* exam for a new group instead, `edubase_post_exam_round` starts a new
 round — it detaches previous results from the exam accounts, so confirm first.)
+
+### "Site induction with a QR code and a certificate"
+
+1. Create the exam from its Quiz set → `edubase_post_exam`
+2. Ask for the name, company and employee number → `edubase_post_exam_fields`
+3. Generate accounts and turn on automatic login → give the user the link and the PIN
+4. Set the pass mark and the certificate → `edubase_post_exam_settings`, `edubase_post_exam_certificates`
+5. Ask the user to print the QR code and check the certificate **sample** in the interface
 
 ### "Turn a practice quiz into a graded exam"
 
@@ -332,7 +388,8 @@ round — it detaches previous results from the exam accounts, so confirm first.
 ## Guardrails
 
 1. **Confirm irreversible actions first:** deleting/archiving a Quiz set or Exam (results may be
-   lost), transferring ownership, and starting a new exam round.
+   lost), transferring ownership, starting a new exam round, and turning off automatic login (the link
+   and PIN already handed out stop working). Also confirm anything that emails or notifies people.
 
 2. **All API date-times are UTC.** Every date-time the tools accept (`start`, `end`, `deadline`,
    `view_results_start`, class membership `expires`, …) and every date-time they return is UTC.
@@ -340,14 +397,14 @@ round — it detaches previous results from the exam accounts, so confirm first.
    from context), and convert returned times back to local time when reporting. When echoing
    times, show both, e.g. `09:00 CEST (07:00 UTC)`.
 
-3. **Exam types are immutable after creation.** You cannot change an exam from `exam` to
-   `homework` after the fact. Get it right at creation time. If the user wants to change
-   the type, they need a new Exam.
+3. **The tools cannot change the type of an exam.** Get it right at creation time. In the interface,
+   the type can be changed as long as no users are assigned to the exam. Otherwise create a new Exam
+   with `copy_settings`.
 
 4. **Quiz set type vs Exam type are different concepts.** A Quiz set with `type=set` can
    still back an Exam with `type=exam`. The Quiz set type controls practice visibility;
    the Exam type controls assessment behavior.
 
 5. **Don't over-engineer.** If the user just wants "a quick quiz with 10 questions", don't
-   ask about branding, groups, championship mode, and certificates. Build the simple thing,
+   ask about branding, groups, data fields, and certificates. Build the simple thing,
    then mention that more configuration is available if they want it.
