@@ -16,7 +16,8 @@ local MCP servers only, or the server has to stay on the user's machine or netwo
 ## Get API credentials
 
 1. In EduBase, open **Integrations** and add an integration.
-2. Choose the type **EduBase API** and give it a name (e.g. *Claude*).
+2. Choose the type **MCP** and give it a name (e.g. *Claude*). An existing **EduBase API** integration
+   works too.
 3. Optionally set a **Key validity**. An expired key stops the connection until it is rotated.
 4. Choose **Add**, then open the integration. Its window shows:
 
@@ -29,8 +30,8 @@ local MCP servers only, or the server has to stay on the user's machine or netwo
 The values stay available there, so they can be copied again later. The window also has the
 ready-made **Bearer token**.
 
-**No "EduBase API" type?** Enter the activation code `MCPGITHUB`, or ask for access at
-info@edubase.net.
+**"This feature is currently not available in your account!"** Choose **enter the code** and use the
+activation code `MCPGITHUB`, or ask for access at info@edubase.net.
 
 **Treat the Secret key as a password.** Give the user the configuration with placeholders and let them
 fill it in. Do not ask them to paste the key into the conversation. If it was exposed, rotate it:
