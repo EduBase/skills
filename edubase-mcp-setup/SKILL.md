@@ -1,237 +1,168 @@
 ---
 name: edubase-mcp-setup
 description: >
-  Guides setup and first-use of the EduBase MCP server — the integration that connects Claude to
-  the EduBase e-learning platform. Use this skill when the user asks how to install, configure, or
-  connect the EduBase MCP server; when they ask for their API credentials or integration App ID/Secret;
-  when they get errors connecting Claude Desktop (or another MCP client) to EduBase; or when they
-  want to verify that the integration is working. Also use at the start of any EduBase MCP session to
-  orient the agent on what server is connected and how to confirm the connection is live.
+  Guides setup and first use of the EduBase MCP server — the integration that connects Claude,
+  ChatGPT and other AI assistants to the EduBase e-learning platform. Use this skill when the user
+  asks how to connect, install, or configure EduBase in an AI assistant or MCP client; when the
+  EduBase consent screen or sign-in fails; when they want to make the connection read-only, limit
+  its tools, switch EduBase account, or revoke access; when they ask for EduBase API credentials
+  (App ID, Secret key, Bearer token) or want to run the MCP server themselves; or when they want to
+  check that the connection works and which EduBase account it uses.
 ---
 
 # EduBase MCP Server — Setup & First Use
 
-## What is this?
-
-The EduBase MCP server connects Claude (and other MCP-compatible clients) to an EduBase account.
-Once connected, the agent can create questions, manage quizzes and exams, look up users and results,
-and perform any action available through the EduBase API — all through natural conversation.
-
-GitHub: https://github.com/EduBase/MCP  
-Developer docs: https://developer.edubase.net  
-Step-by-step guide: https://edubase.blog/claude-mcp-integration-guide/
+The EduBase MCP server connects an AI assistant to an EduBase account. Once connected, the agent
+can create questions, build Quiz sets and Exams, manage users and classes, and read results, always
+within the permissions of that account.
 
 ---
 
-## Step 1 — Get EduBase API credentials
+## Step 1 — Pick the connection
 
-The user needs an **App ID** and **Secret Key** from their EduBase account:
+| Situation | Use |
+|-----------|-----|
+| Claude, ChatGPT, Claude Code, or any client supporting remote MCP servers with OAuth | **Hosted server** (Step 2) — the default |
+| The client only runs local MCP servers, or the server has to run on the user's own machine or network | **Self-hosted server** → `references/self-hosting.md` |
 
-1. Log in to EduBase → **Profile → Dashboard → Integrations**
-   (Integrations may appear under *Additional elements*)
-2. Click **"Add integration"** → choose type **"EduBase API"** (may be labelled *"EduBase API, MCP"*)
-3. Name it anything (e.g. *"Claude MCP"*)
-4. Click **Add** → the credentials appear:
-   - **Application ID** (= `EDUBASE_API_APP`)
-   - **Secret Key** (= `EDUBASE_API_KEY`)
-   - **API URL** (= `EDUBASE_API_URL`, shown on the page)
-5. Copy both values immediately — the Secret Key is not shown again
+Always start with the hosted server: nothing to install and no keys to copy. Do not send the user
+to create API credentials unless they need the self-hosted route.
 
-> **No "EduBase API" option?** Enter promo code `MCPGITHUB` or `MCPEduBaseBlog`
-> on the integrations page, or contact info@edubase.net to request access.
-
-The API URL format is `https://<subdomain>.edubase.net/api`.
-For the default public instance it is `https://www.edubase.net/api`.
+**Address:** `https://www.edubase.net/mcp` on the shared cloud. An organization with its own EduBase
+domain uses that instead, e.g. `https://yourcompany.edubase.net/mcp`. If unsure, ask which address
+the user sees in the browser when they use EduBase.
 
 ---
 
-## Step 2 — Install the MCP server
+## Step 2 — Connect to the hosted server
 
-Several installation methods. Pick whichever fits the user's environment. If the user's
-EduBase instance hosts a remote MCP server with OAuth (Option D), that is the simplest — no
-credentials or local install needed.
+### Claude, ChatGPT and other assistants
 
-### Option A — Node.js (npx)
+1. In the assistant's settings, find where custom connectors (MCP servers) are added.
+2. Add a connector named *EduBase* with the address above. Leave authentication on **OAuth**; leave
+   client ID and secret empty.
+3. Choose **Connect**. The assistant opens EduBase in the browser.
+4. Sign in to EduBase if needed, then approve the connection (Step 3).
 
-Prerequisites: Node.js installed (https://nodejs.org)
+In a company workspace of the assistant, an administrator may have to add or allow the connector.
 
-```json
-{
-  "mcpServers": {
-    "edubase": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@edubase/mcp"
-      ],
-      "env": {
-        "EDUBASE_API_URL": "https://www.edubase.net/api",
-        "EDUBASE_API_APP": "<YOUR_APP_ID>",
-        "EDUBASE_API_KEY": "<YOUR_SECRET_KEY>"
-      }
-    }
-  }
-}
-```
-
-### Option B — Docker
-
-Prerequisites: Docker installed and running (https://docker.com)
-
-```json
-{
-  "mcpServers": {
-    "edubase": {
-      "command": "docker",
-      "args": [
-        "run", "-i", "--rm",
-        "-e", "EDUBASE_API_URL",
-        "-e", "EDUBASE_API_APP",
-        "-e", "EDUBASE_API_KEY",
-        "edubase/mcp"
-      ],
-      "env": {
-        "EDUBASE_API_URL": "https://www.edubase.net/api",
-        "EDUBASE_API_APP": "<YOUR_APP_ID>",
-        "EDUBASE_API_KEY": "<YOUR_SECRET_KEY>"
-      }
-    }
-  }
-}
-```
-
-### Option C — Smithery
+### Claude Code
 
 ```bash
-npx -y @smithery/cli install @EduBase/MCP --client claude
-```
-This handles everything automatically. Run it, then restart Claude Desktop.
-
-### Option D — Remote MCP server (if EduBase hosts the endpoint)
-
-If the EduBase instance exposes `/mcp` (e.g. `https://domain.edubase.net/mcp`):
-
-- **With OAuth support:** add the URL directly as a custom connector in the client
-  (Claude: *Settings → Connectors → Add custom connector*) and approve the EduBase consent
-  screen. No App ID / Secret needed.
-- **Otherwise:** send the credentials as a Bearer token, e.g. via `mcp-remote`:
-
-```json
-{
-  "mcpServers": {
-    "edubase": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://domain.edubase.net/mcp",
-        "--header",
-        "Authorization: Bearer <BASE64(APP_ID:SECRET_KEY)>"
-      ]
-    }
-  }
-}
+claude mcp add --transport http edubase https://www.edubase.net/mcp
 ```
 
-Bearer token = base64 of `APP_ID:SECRET_KEY` (colon-separated).
-
-### Option E — Claude Code
-
-```bash
-claude mcp add edubase -e EDUBASE_API_URL=https://www.edubase.net/api -e EDUBASE_API_APP=<YOUR_APP_ID> -e EDUBASE_API_KEY=<YOUR_SECRET_KEY> -- npx -y @edubase/mcp
-```
-
-Or, for a remote server with OAuth: `claude mcp add --transport http edubase https://domain.edubase.net/mcp`.
+Then run `/mcp` in a session, choose **edubase** and authenticate in the browser.
 
 ---
 
-## Step 3 — Configure the claude_desktop_config.json (Options A, B, D)
+## Step 3 — Approve on the consent screen
 
-Config file location:
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+EduBase shows which assistant asks for access, which EduBase account it will act as, and what it can
+do. Tell the user to check two things before approving:
 
-In Claude Desktop: **Settings → Developer → Edit Config**
+- **The account.** The **Authorize** button carries the name of the signed-in account. To use another
+  one, choose **Log out** under the box and start the connection again from the assistant.
+- **The return address** at the bottom (e.g. `claude.ai`). If it is not the assistant they started
+  from, choose **Reject**.
 
-If the file already has other MCP servers, **merge** the `"edubase"` block into the existing
-`"mcpServers"` object — do not replace the whole file.
+Approving creates an integration named **MCP -** plus the assistant's name (e.g. *MCP - Claude*). If
+the assistant already had access, the screen says **Update the previous integration** instead.
 
-After saving: **restart Claude Desktop** fully (quit and reopen).
+The user approves this themselves. Never ask for their EduBase password.
 
 ---
 
-## Step 4 — Verify the connection
+## Step 4 — Verify
 
-Once Claude Desktop is running with the config, the agent can verify immediately:
+Call `edubase_get_user_me`. It returns the connected account: its name, whether it is active, and
+whether it is a generated exam account. Tell the user which account is connected.
 
-**Quick check — call the debug tools:**
-```
-edubase_mcp_server_version   → should return the server version string
-```
+- **Expected name** → the connection works.
+- **Someone else's name** → it was approved while signed in to another account. Revoke it (see below)
+  and connect again.
+- **No `edubase_*` tools** → the connector is not connected or not switched on in this conversation.
 
-**Account check — call:**
-```
-edubase_get_user_me          → returns the EduBase account details for the connected credentials
-```
+`edubase_mcp_server_version` returns the version of the server, useful for support requests.
 
-If `edubase_get_user_me` returns a name/account → the integration is live and working.
+---
 
-**In Claude Desktop UI:** After restart, the EduBase tools (named `edubase_*`) should be
-listed under the tools / connectors menu. Fewer tools than expected usually means
-`EDUBASE_TOOLSETS` or `EDUBASE_READONLY` is limiting them (see below).
+## Limit what the assistant can do
+
+Options go into the connector's address and can be combined:
+
+| Option | Effect |
+|--------|--------|
+| `?read_only=true` | Only the tools that read data |
+| `?toolsets=exams,results` | Only the listed toolsets |
+| `?tool_search=true` | Lists a few tools and finds the rest on demand |
+
+Example, read-only compliance reporting:
+`https://www.edubase.net/mcp?toolsets=organizations&read_only=true`
+
+In a terminal, put the address in quotes, since `&` and `?` have a meaning in most shells.
+
+**Toolsets:** `questions`, `quizzes`, `exams`, `results`, `users`, `classes`, `organizations`,
+`integrations`, `tags`, `permissions`, `metrics`. The `files` toolset is always on.
+
+**Tool search** is for clients that load every tool definition into the model's context. Claude Code
+and the Claude apps already search tools on demand, so they do not need it. With it on, find a tool
+with `edubase_search_tools`, then run it with `edubase_execute_read`, `edubase_execute_write` or
+`edubase_execute_destructive`. The most common read tools stay directly callable.
+
+Clients that can send custom headers may use `EduBase-Mcp-ReadOnly: true`, `EduBase-Mcp-Toolsets`
+and `EduBase-Mcp-Tool-Search: true` instead.
+
+---
+
+## What the connection can and cannot do
+
+- It acts **as the user who approved it**, with exactly their permissions.
+- Changes that cannot be undone (deleting, transferring ownership, new exam rounds, key rotation) are
+  confirmed with the user first. Some clients show the server's own confirmation, but not all support
+  it, so ask in the conversation as well.
+- Questions created through it are marked as AI-generated and wait for an educator's review.
+
+---
+
+## Disconnect or switch account
+
+1. In EduBase, open **Integrations**.
+2. Open the **MCP -** integration of the assistant.
+3. Choose **revoke consent**. Access ends immediately.
+
+Removing the connector in the assistant alone does **not** revoke access in EduBase. To switch
+account, revoke, sign in to EduBase with the other account, then connect again.
 
 ---
 
 ## Troubleshooting
 
-| Symptom | Likely cause | Fix |
-|---------|-------------|-----|
-| No EduBase tools visible | Config not saved / Claude not restarted | Save config, fully quit & reopen Claude Desktop |
-| `edubase_get_user_me` returns error | Wrong App ID or Secret Key | Re-check credentials on EduBase Integrations page |
-| API URL error | Wrong URL format | Must be `https://domain.edubase.net/api` (with `/api`) |
-| Docker: server not found | Docker not running | Start Docker Desktop first |
-| "Option not available" | No MCP access on account | Use promo code `MCPGITHUB` on Integrations page |
-| `node: bad option: -y` | Config uses `node` instead of `npx` | Set `"command": "npx"` (Option A) |
-| Some tools missing (e.g. no create/delete) | Toolset or read-only filter | Check `EDUBASE_TOOLSETS` / `EDUBASE_READONLY` |
+| Symptom | What to do |
+|---------|------------|
+| **OAuth integration is not available for you.** | The feature is off for this account. Ask the organization's EduBase administrator or info@edubase.net |
+| **The authorization request is invalid.** | Start the connection again from the assistant, not from an old browser tab |
+| The account page opens instead of the consent screen | The request expired (after 10 minutes). Start again from the assistant |
+| The assistant cannot find content the user sees in EduBase | Check the account with `edubase_get_user_me`, then the `toolsets` in the address |
+| Tools that create or delete are missing | `read_only=true` or `toolsets` in the address, or a limit set by the server's operator |
+| The assistant has no place to add a connector | An administrator has to allow it, or the client needs the self-hosted route |
+| Errors with an App ID, Secret key, `npx` or Docker | See `references/self-hosting.md` |
 
 ---
 
-## Environment variables reference
+## First use
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `EDUBASE_API_URL` | Yes | Base API URL: `https://domain.edubase.net/api` |
-| `EDUBASE_API_APP` | Yes* | Integration App ID from EduBase |
-| `EDUBASE_API_KEY` | Yes* | Integration Secret Key from EduBase |
-| `EDUBASE_SSE_MODE` | No | Set `true` to use SSE HTTP transport |
-| `EDUBASE_STREAMABLE_HTTP_MODE` | No | Set `true` to use streamable HTTP transport |
-| `EDUBASE_HTTP_PORT` | No | HTTP port when using SSE/streamable mode (default: 3000) |
-| `EDUBASE_TOOLSETS` | No | Comma-separated toolsets to expose (default: `all`) |
-| `EDUBASE_READONLY` | No | Set `true` to expose only read-only tools |
-| `EDUBASE_DYNAMIC_TOOLSETS` | No | Set `true` to start with file tools only and let the model enable toolsets on demand |
+Suggest a small read-only request first, e.g. "What exams do I have, and when do they close?".
 
-*Not required when connecting to a remote MCP server (OAuth or Bearer token).
+The hierarchy behind most requests: **Questions** are collected into **Quiz sets**, and an **Exam** is
+a scheduled instance of one Quiz set, assigned to users.
 
-**Toolsets:** `files` (always on), `questions`, `quizzes`, `exams`, `results`, `users`,
-`classes`, `organizations`, `integrations`, `tags`, `permissions`, `metrics`. For a
-question-authoring-only setup, e.g. `EDUBASE_TOOLSETS=questions,quizzes`.
+All date-times sent to and returned by the tools are **UTC**. Convert from and to the user's time zone.
 
----
+Related skills: `edubase-question-creator` (questions), `edubase-quiz-and-exam-builder` (Quiz sets and
+Exams), `edubase-exam-journeys` (learning paths).
 
-## After setup — what the agent can do
-
-Once connected, the agent discovers all available tools automatically from the MCP server.
-No tool documentation is needed here — the agent reads tool descriptions at runtime and acts accordingly.
-
-The EduBase hierarchy for reference:
-- **Questions** → lowest level, the actual quiz items
-- **Quiz sets** → named collections of questions
-- **Exams** → highest level, built from quiz sets, assigned to users/classes
-
-All date-times sent to or returned by the EduBase API (and therefore the MCP tools) are in
-**UTC** — convert from/to the user's local time zone.
-
-Related skills: `edubase-question-creator` (questions), `edubase-quiz-and-exam-builder`
-(Quiz sets and Exams).
-
-The agent can create, read, and manage all of these, plus users, classes, organizations, tags,
-results, certificates, and more — all through the tools exposed by the connected MCP server.
+**Sources:** [Connect an assistant](https://help.edubase.net/ai/mcp-connect/) ·
+[What an assistant can do](https://help.edubase.net/ai/mcp-security/) ·
+[EduBase MCP on GitHub](https://github.com/EduBase/MCP) ·
+[Developer documentation](https://developer.edubase.net)

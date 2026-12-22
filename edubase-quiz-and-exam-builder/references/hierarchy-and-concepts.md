@@ -1,7 +1,7 @@
 # EduBase Quiz Hierarchy & Concepts
 
 This reference codifies the three-layer architecture of EduBase Quiz.
-Source: https://help.edubase.net/#quick-overview-of-edubase-quiz
+Source: https://help.edubase.net/get-started/how-edubase-works/
 
 ## Table of Contents
 - [EduBase Quiz Hierarchy \& Concepts](#edubase-quiz-hierarchy--concepts)
@@ -16,8 +16,9 @@ Source: https://help.edubase.net/#quick-overview-of-edubase-quiz
     - [How the pieces fit together](#how-the-pieces-fit-together)
   - [Exam Types Deep Dive](#exam-types-deep-dive)
     - [When to recommend each type](#when-to-recommend-each-type)
-    - [Type is immutable](#type-is-immutable)
+    - [Changing the type](#changing-the-type)
   - [Exam Lifecycle and Statuses](#exam-lifecycle-and-statuses)
+    - [The deadline is not a cutoff](#the-deadline-is-not-a-cutoff)
   - [Quiz Set Types vs Exam Types](#quiz-set-types-vs-exam-types)
   - [Common Misconceptions](#common-misconceptions)
 
@@ -100,7 +101,12 @@ A Quiz set can organize its questions into **named groups**. Groups enable:
 
 1. **Random selection per group**: "Pick 5 from Algebra, 3 from Geometry" — the Quiz
    engine selects randomly within each group per attempt.
-2. **Topical structure**: Even without random selection, groups label sections of the quiz.
+2. **Fixed order**: the questions of the group follow each other, even if the Quiz set is shuffled.
+3. **One complex task**: the questions are merged into one, e.g. several questions on a case study.
+
+The behavior of a group and the number of questions it draws are set **in the interface** (Quiz set →
+**Tasks** → the group's menu → **Manage group**). A group created through MCP asks all of its questions
+until a lower number is set. A group holds up to 500 questions.
 
 ### How groups work via MCP
 
@@ -121,8 +127,9 @@ edubase_delete_quiz_questions(quiz="qz_123", questions="q2", group="Algebra")
 
 ### Inspecting groups
 
-`edubase_get_quiz_questions(quiz="qz_123")` returns all questions with their group
-assignments.
+`edubase_get_quiz_questions(quiz="qz_123")` lists the items of the Quiz set: standalone questions, and
+groups by their title. To see the questions inside a group, ask for that group:
+`edubase_get_quiz_questions(quiz="qz_123", group="Algebra")`.
 
 ---
 
@@ -135,7 +142,7 @@ reporting: a single quiz produces one overall score plus a per-skill breakdown.
 ### How the pieces fit together
 
 ```
-QUIZ SET   defines the skills (identifier + name + optional description)
+QUIZ SET   defines the skills (identifier + title + optional description)
     │
 QUESTIONS  opt in via their SKILLS field — each question declares which
     │      skills it affects and how many points it contributes
@@ -149,7 +156,7 @@ EXAMS      inherit the skills of their backing Quiz set automatically
   can affect different skills in different Quiz sets — but only identifiers defined in the
   containing Quiz set take effect; unknown identifiers are silently ignored.
 - Discover defined skills via `edubase_get_quiz_skills(quiz=...)` or
-  `edubase_get_exam_skills(exam=...)` — both return `identifier`, `name`, and optional
+  `edubase_get_exam_skills(exam=...)` — both return `identifier`, `title`, and optional
   `description` per skill.
 
 For the `SKILLS` field notation on questions, see the `edubase-question-creator` skill.
@@ -158,14 +165,17 @@ For the `SKILLS` field notation on questions, see the `edubase-question-creator`
 
 ## Exam Types Deep Dive
 
-| Type           | Use case                      | Pause/resume? | Graded? | Leaderboard? |
-|----------------|-------------------------------|---------------|---------|--------------|
-| `exam`         | Formal assessment             | Optional*     | Yes     | No           |
-| `homework`     | Take-home assignments         | Always        | Yes     | No           |
-| `survey`       | Feedback, course evaluations  | No            | No      | No           |
-| `championship` | Competitions, gamified tests  | No            | Yes     | Yes          |
+| Type           | Use case                      | In one sitting? | Graded? | Certificates? | Leaderboard? |
+|----------------|-------------------------------|-----------------|---------|---------------|--------------|
+| `exam`         | Formal assessment             | Yes*            | Yes     | Yes           | No           |
+| `homework`     | Take-home assignments         | No              | Yes     | Yes           | No           |
+| `survey`       | Feedback, course evaluations  | No              | No      | No            | No           |
+| `championship` | Competitions, gamified tests  | Yes             | Yes     | Yes           | Yes          |
 
-\* Only when the `pausable` exam setting is enabled (requires a non-blocking exam).
+\* Unless the `pausable` exam setting is enabled (requires a non-blocking exam).
+
+`survey` and `championship` need the feature on the account. Automatic login (link, QR code, PIN) is
+available for every type except `homework`.
 
 ### When to recommend each type
 
@@ -178,11 +188,11 @@ For the `SKILLS` field notation on questions, see the `edubase-question-creator`
 - **championship**: The user wants competitive elements — rankings, fastest-time boards,
   point accumulation. Best for quiz bowls, training competitions, gamified learning.
 
-### Type is immutable
+### Changing the type
 
-Once created, an Exam's type cannot be changed. If the user realizes they picked the wrong
-type, the only option is to create a new Exam (they can use `copy_settings` from the old one
-to preserve configuration).
+No MCP tool changes the type of an existing Exam. In the interface, it can be changed as long as no
+users are assigned to the exam: remove them, change the type, and add them again. The alternative is a
+new Exam with `copy_settings` from the old one.
 
 ---
 
@@ -196,21 +206,27 @@ An Exam moves through these statuses based on time and admin actions:
   INACTIVE  │  ACTIVE ──(admin pause)─→ PAUSED    │  EXPIRED
   ──────────┼─────────────────────────────────────┼──────────
             │  ←──(admin resume)──                │
-            │                    REVIEW           │
-            │                  (optional window)  │
+            │             (view_results_start)    │
+            │                      └─ REVIEW ─────│
 ```
 
 - **INACTIVE**: Created but `start` hasn't arrived yet. Students see it listed but can't start.
 - **ACTIVE**: Within the time window. Students can begin and complete attempts.
 - **PAUSED**: New attempts are disabled (`edubase_post_exam_status(status=false)`); tests
   already running continue. Useful for emergencies. Re-enable with `status=true`.
-- **REVIEW**: A configured review period after the main window. Students can view their
-  results but not start new attempts.
+- **REVIEW**: Optional last part of the window, from `view_results_start` until `end`. Students can
+  view their results, but no new attempt or round can start. Leave enough time before it for the tests.
 - **EXPIRED**: Past `end` time. No further attempts possible.
 
 Statuses are computed from the `start`/`end` times (UTC, like every API date-time), the results viewing period and the
 new-attempt switch. The agent influences them through `edubase_patch_exam` (times),
 `edubase_post_exam_settings` (`view_results_start`) and `edubase_post_exam_status`.
+
+### The deadline is not a cutoff
+
+`deadline` is the date participants see as the latest point to start, and the one notifications use. It
+**does not block** later starts: only `end`, the REVIEW period, a pause, or **Last test start** (set in
+the interface, shown as `scheduled` by `edubase_get_exam_status`) stops new attempts.
 
 ---
 
@@ -220,7 +236,7 @@ This is a frequent source of confusion. They are **independent** settings at dif
 
 **Quiz set `type`** (set at Quiz creation):
 - `set` → Appears in practice mode. Students can access freely and replay.
-- `final` → The final exam of a course.
+- `final` → The final test of a video course.
 - `exam` → Intended to back Exams. By convention, may be hidden from practice.
 - `private` → Hidden. For internal testing.
 
@@ -237,15 +253,17 @@ happens during the assessment.
 
 1. **"I need to copy questions into a new Quiz set"**
    → No. Just add the same question IDs to the new Quiz set. Questions are shared, not
-   duplicated. Only use `copy_questions` on `edubase_post_quiz` when you want a true
-   independent copy (e.g., you plan to edit questions for one set without affecting the other).
+   duplicated. `copy_questions` on `edubase_post_quiz` does the same for a whole Quiz set with its
+   groups: the new set uses **the same questions**, so editing one still changes both sets. For an
+   independent version, create new questions.
 
 2. **"Deleting an Exam deletes the questions"**
    → No. Deleting/archiving an Exam only removes the Exam object. The Quiz set and its
    questions are untouched.
 
 3. **"I can change the exam type after creation"**
-   → No. Exam type is immutable. Create a new Exam if you need a different type.
+   → Only in the interface, and only while no users are assigned to the exam. Otherwise create a new
+   Exam.
 
 4. **"All questions in a Quiz set appear in every Exam"**
    → Not necessarily. Quiz sets can be configured (in the web UI) to randomly select a
@@ -254,3 +272,10 @@ happens during the assessment.
 5. **"Each Exam needs its own Quiz set"**
    → No. Multiple Exams can share a Quiz set. This is the intended pattern for running
    the same test at different times or for different sections.
+
+6. **"The exam closes at its deadline"**
+   → No. The deadline is informative. The exam closes at its `end`.
+
+7. **"Participants need an EduBase account"**
+   → No. Generated exam accounts with a shared link, QR code or PIN let anyone in. See
+   `access-data-certificates.md`.
