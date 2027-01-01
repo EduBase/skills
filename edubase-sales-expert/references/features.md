@@ -1,16 +1,16 @@
 <!--
   EduBase feature catalog snapshot, maintained by EduBase. Do not edit by hand.
   Source: the complete "Markdown for LLMs" edition of the EduBase feature page.
-  catalog_revision: 8cfdc5cc578e
-  catalog_updated: 2026-12-21
-  snapshot_date: 2026-12-21
+  catalog_revision: b28cd893b27d
+  catalog_updated: 2027-01-01
+  snapshot_date: 2027-01-01
 -->
 
 # EduBase Feature Catalog
 
 > Machine-readable edition of the EduBase feature page, written for LLMs and AI agents.
 > Source page: EduBase feature page
-> Catalog last updated: 2026-12-21
+> Catalog last updated: 2027-01-01
 
 ## About EduBase
 
@@ -82,6 +82,19 @@ Generate assessment questions from documents, presentations, images and text fil
 - Plans: Pro, Business
 - Keywords: generate quiz from pdf pptx slides ai authoring
 
+#### Question Refinement (`AI.ASSISTANT.REFINE`)
+
+Improve an existing question with the AI assistant: clearer or simpler wording, a rewording in a chosen style, a harder version, more wrong answers, an explanation, hints, or your own instruction. The suggestion appears next to the original and nothing is saved until you accept it.
+
+Details:
+- Accept the suggestion field by field, into the question or as a new question next to it
+- Styles include formal, friendly, encouraging, playful, academic and concise
+- Only the question's texts are sent to the model, never its private note, tags or files
+- Accepted questions are marked as AI-generated, and accepting counts as the educator's review
+
+- Plans: Pro, Business
+- Keywords: improve rewrite reword distractors explanation hints item writing
+
 #### Exam AI Summaries (`AI.ASSISTANT.EXAM-SUMMARY`)
 
 A group-level AI summary of an exam: what the cohort found hardest, where points were lost, whether time was a factor and what to revisit. It runs in the background and is also available over the API.
@@ -102,7 +115,7 @@ Details:
 EduBase follows current frontier models instead of locking you to one vendor. The provider can be set per instance for data residency, procurement policy or an existing enterprise agreement.
 
 Details:
-- Supports leading providers such as Anthropic Claude, OpenAI GPT, Google Gemini (in a European data center) and models on Amazon Bedrock (in a European region), plus DeepL for translation
+- Supports leading providers such as Anthropic Claude, OpenAI GPT, Google Gemini (processed within the EU) and models on Amazon Bedrock (in a European region), plus DeepL for translation
 - Available on dedicated and on-premise Business deployments, with model choice aligned to the customer's policy
 
 - Plans: Pro, Business
@@ -113,7 +126,7 @@ Details:
 Everything AI produces is marked, both machine-readably and visibly, and AI-generated questions carry a human review state. The approach follows the EU AI Act transparency rules and is published on a public AI transparency page.
 
 Details:
-- AI-generated questions are flagged in the editor, the API and the XLSX, EDU and JSON exports, and the flag survives duplication and re-import
+- AI-generated, translated and refined questions are flagged in the editor, the API and the XLSX, EDU and JSON exports, and the flag survives duplication and re-import
 - Questions stay unreviewed until an educator checks them; the review records who and when, and bulk review and an unreviewed filter make it quick
 - Adding unreviewed AI questions to an exam shows a warning
 - Learners see a notice on the start page of a quiz or exam that contains AI questions
@@ -326,7 +339,8 @@ Record real-world qualifications such as driving licences, forklift certificates
 Details:
 - Typed completions: plain milestone, personal document (captures an identifier), external exam / certificate (captures result and serial), in-person training, practical assessment and signed attestation
 - In-person training records up to five named instructors and the training material
-- Practical assessments are checked off criterion by criterion and pass only when every criterion is met
+- Practical assessments are checked off criterion by criterion and pass only when every criterion is met; failed attempts stay on record and can be repeated
+- Up to five named assessors per practical assessment, next to competency managers and department leaders, and optionally mandatory photo or file evidence
 - Signed attestations are signed by the member with their full name and stored with the exact statement and a verification code; managers can review or revoke them
 - Editing a completion keeps the original completion date
 - Completion is a privileged, fully audited action
@@ -434,13 +448,32 @@ Department leaders see every member of the departments they lead by name, with t
 
 Details:
 - Filters for 'needs attention' and each problem status, plus search by name or department
-- Training hours credited to each member this year
+- Training hours credited to each member this year, where the organization uses them
 - Read-only drill-down into a member's competencies
 - CSV export of the team or of one member
 - One-click reminder to a member or to everyone who needs attention
 
 - Plans: Business
 - Keywords: line manager supervisor team leader direct reports
+
+#### Competency Matrix (`COMP.PROGRESS.MATRIX`)
+
+The classic skills matrix: one row per member, one column per competency, with each member's status and skill level in every cell, and totals per member and per competency.
+
+Details:
+- Filter by department, job role or regulation, or narrow to the gaps or to what needs attention
+- Export to XLSX or CSV, or receive it as a scheduled report
+- Department leaders see their own departments without a management role
+
+- Plans: Business
+- Keywords: skills matrix qualification matrix training matrix who can do what shift planning
+
+#### Practical Assessments Page (`COMP.PROGRESS.ASSESSMENTS`)
+
+A work list for assessors: every member waiting for a practical assessment you may record, with the ones to be repeated, waiting for renewal or past their deadline, and one click to assess.
+
+- Plans: Business
+- Keywords: assessor sign-off observation checklist worklist on the job
 
 #### Deadline Reminders & Escalation (`COMP.PROGRESS.REMINDERS`)
 
@@ -952,6 +985,19 @@ EduBase hosting or third-party providers, with signed URLs, live streams with DV
 
 - Plans: Free, Pro, Business
 
+#### Subtitles, Transcripts & Audio Descriptions (`LEARN.VIDEO.ACCESSIBILITY`)
+
+Add subtitles, a written transcript and a recorded audio description to videos, one per language. Viewers get their own language first, on the video page and in video questions alike.
+
+Details:
+- Subtitles from SRT or VTT files, switchable in the player
+- Transcripts for any recorded video, fillable from a subtitle in one click
+- Audio descriptions play in sync with the video's own sound
+- Subtitles and audio descriptions are for videos stored by EduBase
+
+- Plans: Free, Pro, Business
+- Keywords: captions closed captions cc subtitles transcript audio description accessibility wcag deaf blind
+
 ### Content Catalog & Discovery (`LEARN.CATALOG`)
 
 One catalog for every content type, with colored tags and icons, organizational tags, full-text search, smart filters, folders, external IDs and compact display modes.
@@ -1052,6 +1098,20 @@ Details:
 - Every list shares the same tools: search with phrases, exclusions and field terms, value and date or number range filters, hideable columns, saved views shareable as a link, and keyboard navigation
 
 - Plans: Free, Pro, Business
+
+#### Accessibility (`PLAT.ACCESS.ACCESSIBILITY`)
+
+EduBase targets WCAG 2.2 AA, and publishes an accessibility statement with a criterion-by-criterion conformance report in VPAT terms. The participant interface partially conforms today, and the report says exactly where.
+
+Details:
+- Tested with VoiceOver, NVDA and JAWS, keyboard only, at 200% zoom, at 320 pixels width and in high-contrast modes
+- Every question type can be answered with the keyboard and without dragging
+- Visible focus, skip links, accessible dialogs, and announcements for screen readers
+- Extra time per participant and a hideable timer
+- Also available as Markdown for procurement documents
+
+- Plans: Free, Pro, Business
+- Keywords: accessibility a11y wcag vpat conformance report en 301 549 screen reader keyboard contrast
 
 ### Branding & Customization (`PLAT.BRANDING`)
 
@@ -1582,6 +1642,9 @@ Bulk-generate exam accounts by keyword and count, or from patterns and pasted na
 
 Participants open one link, QR code or 8-digit PIN and are signed in to a pre-generated account. It handles a whole cohort arriving at once.
 
+Details:
+- Optional secure link with a random string that cannot be guessed from the exam code, renewable at any time
+
 - Plans: Free, Pro, Business
 
 #### Result Visibility Settings (`QUIZ.EXAM.RESULT-VISIBILITY`)
@@ -2074,6 +2137,7 @@ Details:
 - Up to 10 named passkeys per account, next to or instead of an Authenticator app
 - Sensitive actions, such as changing the password or deleting a class or organization, ask for the second factor again
 - Can be made mandatory for an account, with setup before the first sign-in
+- Organizations can require it from all their members; single sign-on and exam logins are exempt
 
 - Plans: Free, Pro, Business
 - Keywords: mfa passkey webauthn fido2 security key authenticator totp biometric
@@ -2146,7 +2210,7 @@ Details:
 
 #### Organizational Reports (`USER.ORG.REPORTS`)
 
-One-off or recurring reports (exam results CSV, certificates ZIP, competency progress CSV, compliance XLSX), with status, department and job role filters and visibility-scoped reports for team leaders.
+One-off or recurring reports (exam results CSV, certificates ZIP, competency progress CSV, compliance XLSX, competency matrix XLSX or CSV), with status, department and job role filters and visibility-scoped reports for team leaders.
 
 Details:
 - Competency and compliance reports can also show the state at the end of a past day
@@ -2212,6 +2276,7 @@ Choose channels and events, including a separate notification email address and 
 | `AI.ASSISTANT.EXAM-SUMMARY` | Capability | Exam AI Summaries |
 | `AI.ASSISTANT.MODELS` | Capability | Model-Agnostic AI |
 | `AI.ASSISTANT.QUESTION-GEN` | Capability | Question Generation |
+| `AI.ASSISTANT.REFINE` | Capability | Question Refinement |
 | `AI.ASSISTANT.TRANSLATE` | Capability | Content Translation |
 | `AI.ASSISTANT.TRANSPARENCY` | Capability | AI Transparency & Content Marking |
 | `COMP` | Category | Competency Management |
@@ -2232,8 +2297,10 @@ Choose channels and events, including a separate notification email address and 
 | `COMP.LIBRARY.VERSION-IDS` | Capability | Version Identifiers |
 | `COMP.LIBRARY.VERSIONING` | Capability | Document Versioning |
 | `COMP.PROGRESS` | Feature | Member Progress Tracking |
+| `COMP.PROGRESS.ASSESSMENTS` | Capability | Practical Assessments Page |
 | `COMP.PROGRESS.COMPLIANCE` | Capability | Compliance Overview |
 | `COMP.PROGRESS.HISTORY` | Capability | Compliance History |
+| `COMP.PROGRESS.MATRIX` | Capability | Competency Matrix |
 | `COMP.PROGRESS.MY-COMPETENCIES` | Capability | My Competencies Page |
 | `COMP.PROGRESS.REMINDERS` | Capability | Deadline Reminders & Escalation |
 | `COMP.PROGRESS.ROLLUP` | Capability | Competency Status Rollup |
@@ -2320,6 +2387,7 @@ Choose channels and events, including a separate notification email address and 
 | `LEARN.LIVE-SESSIONS` | Feature | Live Online Sessions |
 | `LEARN.PATHS` | Feature | Progressive Classes & Learning Paths |
 | `LEARN.VIDEO` | Feature | Video Management |
+| `LEARN.VIDEO.ACCESSIBILITY` | Capability | Subtitles, Transcripts & Audio Descriptions |
 | `LEARN.VIDEO.ANALYTICS` | Capability | Video Watching Analytics |
 | `LEARN.VIDEO.DELIVERY` | Capability | Video Providers & Delivery |
 | `LEARN.VIDEO.STRICT` | Capability | Strict Video Watching Mode |
@@ -2329,6 +2397,7 @@ Choose channels and events, including a separate notification email address and 
 | `LOC.LANGUAGES.MULTI` | Capability | Multi-Language Platform |
 | `PLAT` | Category | Platform & Operations |
 | `PLAT.ACCESS` | Feature | Platform Access |
+| `PLAT.ACCESS.ACCESSIBILITY` | Capability | Accessibility |
 | `PLAT.ACCESS.WEB` | Capability | Web-Based Access |
 | `PLAT.ADMIN` | Feature | Admin Settings |
 | `PLAT.BRANDING` | Feature | Branding & Customization |
